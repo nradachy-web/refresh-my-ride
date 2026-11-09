@@ -37,7 +37,10 @@ import { FORM, TRACKING } from '../data/site';
   (function () {
     var w = window;
     var host = location.hostname.replace(/^www\./, '');
-    var KEYS = ['gclid', 'gbraid', 'wbraid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+    // The utm_* set plus campaign_id, ad_group_id and ad_id is the tag set GoHighLevel's
+    // Google Ads report matches a lead to an ad by (campaign final URL suffix, 2026-11-09).
+    var KEYS = ['gclid', 'gbraid', 'wbraid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content',
+      'utm_keyword', 'utm_matchtype', 'campaign_id', 'ad_group_id', 'ad_id'];
     var fromAd = false;
 
     // Keep the ad click ID and campaign tags so the quote form can carry them into their CRM.
