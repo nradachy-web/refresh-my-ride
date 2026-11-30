@@ -87,6 +87,13 @@ export const FORM = {
     services: 'EpuUMCxvI4t4K3OswKvn',
     notes: 'ZeWuZyaaO3Pu0r9gOPrH',
   },
+  // His consultation calendar on the thank-you page, a GoHighLevel booking
+  // widget. Replaced Calendly on 2026-11-30 from the embed code Josh texted;
+  // frameId is the id in that code.
+  booking: {
+    id: 'VcbC2O3BWnOX6Ba58St1',
+    frameId: 'VcbC2O3BWnOX6Ba58St1_1796059375434',
+  },
 } as const;
 
 /* Modern Apex's lead ledger. Every quote request sent on this site is copied

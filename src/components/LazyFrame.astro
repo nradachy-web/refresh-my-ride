@@ -2,18 +2,38 @@
 /* A third-party frame (a booking calendar, a map) that waits for the visitor.
    It is fetched on their first touch, scroll, key press or mouse move, so it
    costs the first load nothing. The space is reserved, and with script off
-   there is a plain link instead. */
+   there is a plain link instead.
+
+   A GoHighLevel widget (their booking calendar) also needs GoHighLevel's embed
+   script, which finds every frame whose address has /booking in it and sizes
+   it to its content. Pass that script as `script`: it is added right after the
+   frame, so it never loads before the visitor does. */
 interface Props {
   src: string;
   title: string;
   height: number;
   /** Link text for the no-script fallback. */
   fallback: string;
+  /** Id for the frame. GoHighLevel's embed script keys its sizing on it. */
+  frameId?: string;
+  /** Value for the frame's allow attribute, e.g. payment. */
+  allow?: string;
+  /** A script the frame's provider needs, loaded once after the frame. */
+  script?: string;
 }
-const { src, title, height, fallback } = Astro.props;
+const { src, title, height, fallback, frameId, allow, script } = Astro.props;
 ---
 
-<div class="lf" data-lazy-frame data-src={src} data-title={title} style={`min-height:${height}px`}>
+<div
+  class="lf"
+  data-lazy-frame
+  data-src={src}
+  data-title={title}
+  data-frame-id={frameId}
+  data-allow={allow}
+  data-script={script}
+  style={`min-height:${height}px`}
+>
   <p class="lf__wait small" aria-hidden="true">Loading…</p>
   <noscript><p class="lf__nojs"><a class="btn primary" href={src} target="_blank" rel="noopener">{fallback}</a></p></noscript>
 </div>
@@ -30,17 +50,25 @@ const { src, title, height, fallback } = Astro.props;
       wake.forEach(function (e) {
         removeEventListener(e, load);
       });
+      var scripts = {};
       boxes.forEach(function (b) {
         var f = document.createElement('iframe');
-        var src = b.getAttribute('data-src');
-        // Calendly's embed mode needs to know which site it is embedded on.
-        if (src.indexOf('calendly.com') > -1) src += '&embed_domain=' + encodeURIComponent(location.hostname);
-        f.src = src;
+        f.src = b.getAttribute('data-src');
         f.title = b.getAttribute('data-title');
+        if (b.getAttribute('data-frame-id')) f.id = b.getAttribute('data-frame-id');
+        if (b.getAttribute('data-allow')) f.setAttribute('allow', b.getAttribute('data-allow'));
         f.addEventListener('load', function () {
           b.classList.add('is-ready');
         });
         b.appendChild(f);
+        var s = b.getAttribute('data-script');
+        if (s) scripts[s] = 1;
+      });
+      Object.keys(scripts).forEach(function (src) {
+        var s = document.createElement('script');
+        s.src = src;
+        s.async = true;
+        document.body.appendChild(s);
       });
     }
     wake.forEach(function (e) {

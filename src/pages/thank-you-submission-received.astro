@@ -7,15 +7,16 @@ import PageHead from '../components/PageHead.astro';
 import Head from '../components/Head.astro';
 import Icon from '../components/Icon.astro';
 import LazyFrame from '../components/LazyFrame.astro';
-import { BRAND } from '../data/site';
+import { BRAND, FORM } from '../data/site';
 import { href } from '../lib/paths';
 
-// Their consultation calendar, opening on the month grid. hide_gdpr_banner keeps
-// Calendly's cookie panel from covering half the calendar on a phone. Their plan
-// does not apply colour settings, so the calendar is white: the band around it
-// is a light one. LazyFrame adds the embed_domain Calendly needs, from the host
-// the page is served on.
-const CAL = 'https://calendly.com/refreshmyrideauto/15min?embed_type=Inline&hide_event_type_details=1&hide_gdpr_banner=1&primary_color=8a2ef0';
+// Their consultation calendar: a GoHighLevel booking widget (Calendly until
+// 2026-11-30). It is white and draws its own card, so the band around it is a
+// light one and the frame has no border of its own. GoHighLevel's embed script
+// sizes it to its content (taller on a phone once a day is picked); the height
+// below is only the space held while it loads, about the widget's desktop height.
+const CAL = `${FORM.origin}/widget/booking/${FORM.booking.id}`;
+const EMBED = `${FORM.origin}/js/form_embed.js`;
 
 const COVERS = [
   { title: 'Your vehicle', body: 'Year, make, size and the condition it is in right now. That is what drives the price.' },
@@ -42,7 +43,15 @@ const COVERS = [
         <p class="small muted">A short call</p>
       </div>
       <div class="cal__frame">
-        <LazyFrame src={CAL} title="Book a consultation call" height={700} fallback="Open the booking calendar" />
+        <LazyFrame
+          src={CAL}
+          title="Book a consultation call"
+          height={780}
+          fallback="Open the booking calendar"
+          frameId={FORM.booking.frameId}
+          allow="payment"
+          script={EMBED}
+        />
       </div>
     </div>
   </section>
@@ -89,8 +98,6 @@ const COVERS = [
   }
 
   .cal__frame {
-    border: 1px solid var(--line);
-    border-radius: var(--r);
     overflow: hidden;
     background: #fff;
   }
