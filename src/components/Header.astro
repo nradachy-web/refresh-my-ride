@@ -3,8 +3,8 @@
    action. Below 80rem the links fold into a full screen menu built on the
    native popover, so it opens, closes and traps Escape without any script.
    80rem is measured: the row needs about 1,180px once PPF joined the links,
-   and at 68rem it already ran wider than the screen. About lives in the menu
-   and the footer. */
+   and at 68rem it already ran wider than the screen. Gift cards took the PPF
+   slot on 2026-12-10. About lives in the menu and the footer. */
 import { getImage } from 'astro:assets';
 import logo from '../assets/brand/logo-wordmark.png';
 import Icon from './Icon.astro';
@@ -19,9 +19,12 @@ interface Props {
 }
 const { quoteHref, current } = Astro.props;
 
-const main = SERVICES.filter((s) => s.id !== 'mobile-detailing');
+// Gift cards sit where PPF was in the top row (Josh, 2026-12-10, to push
+// holiday gift card sales). PPF stays in the menu and the footer.
+const main = SERVICES.filter((s) => s.id !== 'mobile-detailing' && s.id !== 'paint-protection-film');
 const links = [
   ...main.map((s) => ({ label: s.nav, path: s.path })),
+  { label: 'Gift cards', path: '/gift-cards/' },
   { label: 'Service areas', path: '/service-areas/' },
 ];
 
@@ -160,12 +163,12 @@ const quote = quoteHref.startsWith('#') ? quoteHref : href(quoteHref);
 
   .hdr__nav ul {
     display: flex;
-    gap: clamp(0rem, 0.7vw, 0.75rem);
+    gap: clamp(0rem, 0.7vw, 0.6rem);
   }
 
   .hdr__nav a {
     display: block;
-    padding: 0.65rem 0.6rem;
+    padding: 0.65rem 0.45rem;
     font-size: 0.9375rem;
     font-weight: 560;
     text-decoration: none;
@@ -277,6 +280,22 @@ const quote = quoteHref.startsWith('#') ? quoteHref : href(quoteHref);
 
     .hdr__menu {
       display: none;
+    }
+  }
+
+  /* "Gift cards" is a longer label than "PPF" was, so the links carry less
+     side padding than they did (0.45rem, was 0.6rem) and the gap between them
+     stops at 0.6rem. From 80 to 85rem the row is narrower than the full wrap,
+     so they sit a little closer still. Measured 2026-12-10: the row needs
+     about 1,160px of 1,192px at 1280px wide, and about 1,203px of 1,232px on
+     wide screens. */
+  @media (min-width: 80rem) and (max-width: 84.99rem) {
+    .hdr__row {
+      gap: 1.125rem;
+    }
+
+    .hdr__nav a {
+      padding-inline: 0.4rem;
     }
   }
 
