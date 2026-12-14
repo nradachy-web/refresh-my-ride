@@ -75,9 +75,11 @@ export const LINKS = {
    only in shop right now. Drop off to the shop, or we can pick cars up".
    While paused, the mobile and car detailing pages (and their town pages)
    carry a short note under the hero, and the "We come to you" option says so.
-   Set paused to false when mobile comes back in spring; nothing else changes. */
+   Set paused to false when mobile comes back in spring; nothing else changes.
+   Off since December 14, 2026, 1:05pm: Josh wants mobile kept on the site
+   all winter, because people who ask for mobile usually book a pickup. */
 export const MOBILE_SEASON = {
-  paused: true,
+  paused: false,
   note: 'Mobile detailing is paused for the winter and returns in spring. Until then every detail happens in our indoor shop: drop it off, or we pick it up and bring it back.',
   short: 'Paused for the winter, back in spring. Drop-off and valet pickup are open now.',
 };
