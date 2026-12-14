@@ -63,6 +63,9 @@ PHOTOS = {
     "tech-polishing-white-car": ("2026_10_josh_e.jpg", (0, 0.06, 1, 0.9)),
     # sent to Nick by text on 2026-10-14; framed on the wheel, dash and console
     "interior-bentley-red": ("2026_10_josh_IMG_5983.jpeg", (0, 0.18, 1, 0.74)),
+    # Josh's Dec 14 holiday package photos. Keep the wash spray in the wide card.
+    "executive-red-interior": ("2026_12_josh_interior.jpeg", (0, 0.22, 1, 0.67)),
+    "hummer-ev-wash": ("2026_12_josh_hummer_wash.jpg", (0, 0.34, 1, 0.74)),
     # mobile and valet. The yard sign carries an old phone number: the van crop keeps
     # only the sign's heading ("Auto detailing in progress"), the BMW crop loses the sign.
     "mobile-van": ("2026_09_IMG_1045-scaled.jpg", (0.02, 0.22, 0.98, 0.562)),

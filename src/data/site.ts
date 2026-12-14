@@ -81,9 +81,7 @@ export const LINKS = {
    it out, the deploy workflow builds on January 1, and a short script on the
    page retires it in the browser if a build is ever late.
 
-   The two photos are from the library already on the site. Josh said he would
-   send the two he wants (an Executive interior and a Hummer EV wash) from his
-   GoHighLevel media; swap `photo` when they arrive. */
+   Josh supplied the two package photos on December 14. */
 export const HOLIDAY = {
   ends: '2026-12-31',
   headline: '15% extra on every gift card + 15% off gift packages',
@@ -98,7 +96,7 @@ export const HOLIDAY = {
       title: 'Executive Interior Detail',
       was: '$265',
       now: '$225.25',
-      photo: 'interior-bentley-red',
+      photo: 'executive-red-interior',
       body: 'Our deepest interior clean: intensive steam, seat and carpet extraction, vents, cracks and pedals detailed, then UV protectant, conditioning and fabric guard.',
     },
     {
@@ -107,7 +105,7 @@ export const HOLIDAY = {
       title: 'Signature Refresh',
       was: '$350',
       now: '$297.50',
-      photo: 'mustang-foam-wash',
+      photo: 'hummer-ev-wash',
       body: 'Inside and out. Interior deep clean with steam and conditioning, exterior decontamination wash, wheels and tires, and sealant on the paint.',
     },
   ],

@@ -16,6 +16,8 @@ for (const [path, mod] of Object.entries(files)) {
 }
 
 export const PHOTOS = {
+  'executive-red-interior': { alt: 'Detailed red leather cabin with a protected steering wheel and a freshly cleaned center console', caption: 'Executive interior detail' },
+  'hummer-ev-wash': { alt: 'A Refresh My Ride technician rinses the front wheel of a GMC Hummer EV', caption: 'Hummer EV hand wash' },
   // people at work
   'josh-polishing-corvette': { alt: 'A Refresh My Ride technician machine polishing the rear of a black Corvette inside the shop', caption: 'Polishing a Corvette in the shop' },
   'team-polishing-mercury': { alt: 'Two Refresh My Ride technicians machine polishing the trunk of a classic black Mercury', caption: 'Two technicians, one classic Mercury' },
