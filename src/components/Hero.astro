@@ -39,13 +39,15 @@ interface Props {
   title: string;
   lede: string;
   chips?: string[];
+  /** A short seasonal or service notice, set under the lede. */
+  notice?: string;
   primary?: { label: string; href: string };
   /** Home uses the tall, loud version. */
   size?: 'home' | 'page';
   crumbs?: Crumb[];
 }
 
-const { image, slides = [], kicker, title, lede, chips = [], primary = { label: 'Get my free quote', href: '#quote' }, size = 'page', crumbs = [] } = Astro.props;
+const { image, slides = [], kicker, title, lede, chips = [], notice, primary = { label: 'Get my free quote', href: '#quote' }, size = 'page', crumbs = [] } = Astro.props;
 
 const titleHtml = heading(title, 'hero__accent');
 const primaryHref = primary.href.startsWith('#') ? primary.href : href(primary.href);
@@ -107,6 +109,8 @@ const primaryHref = primary.href.startsWith('#') ? primary.href : href(primary.h
       {kicker && <span class="sr">: </span>}
       <span class:list={['h1', size === 'page' && 'h1--page', 'rise', 'd1']} set:html={titleHtml} />
     </h1>
+
+    {notice && <p class="hero__notice small rise d2">{notice}</p>}
 
     <p class="lede hero__lede rise d2" set:html={rich(lede)} />
 
@@ -347,6 +351,13 @@ const primaryHref = primary.href.startsWith('#') ? primary.href : href(primary.h
   .hero__lede {
     max-width: 36rem;
     color: #d6d3e2;
+  }
+
+  .hero__notice {
+    max-width: 36rem;
+    padding-left: 0.9rem;
+    border-left: 3px solid var(--violet);
+    color: #fff;
   }
 
   .hero__chips {

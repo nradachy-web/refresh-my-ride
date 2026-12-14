@@ -71,6 +71,17 @@ export const LINKS = {
   apex: 'https://modernapexstrategies.com',
 } as const;
 
+/* Mobile detailing is off for the winter. Josh, December 14, 2026: "we are
+   only in shop right now. Drop off to the shop, or we can pick cars up".
+   While paused, the mobile and car detailing pages (and their town pages)
+   carry a short note under the hero, and the "We come to you" option says so.
+   Set paused to false when mobile comes back in spring; nothing else changes. */
+export const MOBILE_SEASON = {
+  paused: true,
+  note: 'Mobile detailing is paused for the winter and returns in spring. Until then every detail happens in our indoor shop: drop it off, or we pick it up and bring it back.',
+  short: 'Paused for the winter, back in spring. Drop-off and valet pickup are open now.',
+};
+
 /* The holiday gift deal, from Josh's text of 2026-12-10: 15% extra on every
    gift card and 15% off two gift packages, through December 31. The wording is
    his. Every figure was checked against his Urable shop (category "Holiday Gift

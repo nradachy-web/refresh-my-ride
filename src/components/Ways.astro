@@ -1,7 +1,7 @@
 ---
 /* Shop, driveway or valet. The wording is theirs, so it lives in one place. */
 import Icon from './Icon.astro';
-import { BRAND } from '../data/site';
+import { BRAND, MOBILE_SEASON } from '../data/site';
 
 interface Props {
   /** Stack the three in a row instead of a column. */
@@ -18,7 +18,7 @@ const WAYS = [
   {
     icon: 'van',
     title: 'We come to you',
-    body: `Mobile detailing at your home or workplace, anywhere within ${BRAND.mobileRadius} of ${BRAND.city}. Same products, same process, your driveway.`,
+    body: `Mobile detailing at your home or workplace, anywhere within ${BRAND.mobileRadius} of ${BRAND.city}. Same products, same process, your driveway.${MOBILE_SEASON.paused ? ` ${MOBILE_SEASON.short}` : ''}`,
   },
   {
     icon: 'key',

@@ -28,7 +28,7 @@ import Shades from '../components/Shades.astro';
 import Swirl from '../components/Swirl.astro';
 import Water from '../components/Water.astro';
 import type { Block } from '../content.config';
-import { BRAND } from '../data/site';
+import { BRAND, MOBILE_SEASON } from '../data/site';
 import { service as getService, TOWN_SERVICES } from '../data/services';
 import { city as getCity, hubPath, townPath } from '../data/cities';
 import { review } from '../data/reviews';
@@ -46,6 +46,7 @@ interface Props {
 const { entry, summary, demo } = Astro.props;
 const c = entry.data;
 const svc = getService(c.service as any);
+const notice = MOBILE_SEASON.paused && svc.id === 'car-detailing' ? MOBILE_SEASON.note : undefined;
 const town = getCity(c.city);
 const path = townPath(svc, town);
 const hero = await heroImage(c.hero.photo as PhotoId);
@@ -78,6 +79,7 @@ const schema = [
     title={c.hero.title}
     lede={c.hero.lede}
     chips={c.hero.chips}
+    notice={notice}
     primary={{ label: `Get my ${town.name} quote`, href: '#quote' }}
     crumbs={[
       { name: svc.name, path: svc.path },
