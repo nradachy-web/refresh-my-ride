@@ -8,6 +8,12 @@ name: Deploy
 on:
   push:
     branches: [main]
+  # The holiday gift deal on /gift-cards/ ends December 31 (HOLIDAY in
+  # src/data/site.ts). These two builds on January 1, at 12:15am and 5:15am
+  # Eastern, publish the page without it.
+  schedule:
+    - cron: '15 5 1 1 *'
+    - cron: '15 10 1 1 *'
   workflow_dispatch:
 
 permissions:

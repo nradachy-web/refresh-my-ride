@@ -135,6 +135,10 @@ import { FORM, TRACKING } from '../data/site';
           gtag('event', 'text_click', { link_location: where });
         } else if (url.indexOf('app.urable.com') > -1) {
           gtag('event', 'book_online_click', { link_location: where, transport_type: 'beacon' });
+          // A click through to the gift card shop is also counted on its own
+          // (every gift button's label holds "gift"). The sale itself happens
+          // on Urable, so this is a click, never a purchase.
+          if (where.indexOf('gift') > -1) gtag('event', 'gift_card_click', { link_location: where, transport_type: 'beacon' });
         } else if (a.hasAttribute('data-cta')) {
           gtag('event', 'cta_click', { cta: where });
         }

@@ -4,6 +4,13 @@
 
    Sold through their Urable shop. Five amounts, what each roughly covers
    (their own pairings and prices), how it works, and their questions.
+
+   Until the end of HOLIDAY.ends the page also carries Josh's holiday deal: a
+   banner, the bonus value on each amount, two gift packages at 15% off, a way
+   to order by text and the offer's fine print. Everything that belongs to the
+   deal is marked data-holiday. A build after the end date leaves it all out,
+   and the script at the foot of the page does the same in the browser for a
+   build that is late, bringing back the regular gift ideas (data-regular).
    ========================================================================== */
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
@@ -11,7 +18,8 @@ import Head from '../components/Head.astro';
 import Steps from '../components/Steps.astro';
 import Faq from '../components/Faq.astro';
 import Icon from '../components/Icon.astro';
-import { BRAND, HOURS, LINKS } from '../data/site';
+import Photo from '../components/Photo.astro';
+import { BRAND, HOLIDAY, HOURS, LINKS } from '../data/site';
 import { href } from '../lib/paths';
 import { heroImage } from '../lib/hero';
 import { breadcrumbs, faqSchema } from '../lib/schema';
@@ -50,9 +58,38 @@ const FAQ = [
   { q: 'How do they book once they have it?', a: `Online 24/7 through our booking shop, or by calling or texting [${BRAND.phone}](${BRAND.phoneHref}). We are appointment only, ${HOURS.summary}, at ${BRAND.street}, ${BRAND.city}.` },
 ];
 const head = await heroImage('corvette-purple-shop', { sizes: '(min-width: 60rem) 48vw, 1px' });
+
+// The last second of the deal, Eastern standard time.
+const endsAt = Date.parse(`${HOLIDAY.ends}T23:59:59-05:00`);
+const promo = Date.now() < endsAt;
+// During the deal the two packages have their own cards, so the ideas under
+// them are the other four.
+const featured = ['Premium Interior Detail', 'Signature Refresh'];
+const MORE = IDEAS.filter((i) => !featured.includes(i.title));
+// Opens a text to the shop line with the keyword already typed.
+const textHref = `${BRAND.smsHref}?&body=${HOLIDAY.textKeyword}`;
 ---
 
 <Base title={TITLE} description={DESCRIPTION} path="/gift-cards/" preload={{ ...head.preload, media: '(min-width: 60rem)' }} quoteHref="/get-a-quote/" barAction={{ label: 'Buy a gift card', href: LINKS.giftCards, cta: 'sticky-gift' }} schema={[faqSchema(FAQ), breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Gift cards', path: '/gift-cards/' }])]}>
+  {
+    promo && (
+      <aside class="hol" data-holiday aria-label="Holiday deal">
+        <div class="wrap hol__in">
+          <div>
+            <p class="hol__h">
+              <span class="hol__tag">Holiday Deal:</span> {HOLIDAY.headline}
+            </p>
+            <p class="hol__s">{HOLIDAY.subline}</p>
+          </div>
+          <a class="hol__go" href={LINKS.giftCards} target="_blank" rel="noopener" data-cta="gift-holiday-banner">
+            <Icon name="gift" />
+            Shop the deal
+          </a>
+        </div>
+      </aside>
+    )
+  }
+
   <PageHead
     image={head}
     eyebrow={`${BRAND.name} gift cards`}
@@ -64,6 +101,16 @@ const head = await heroImage('corvette-purple-shop', { sizes: '(min-width: 60rem
       <a class="btn primary" href={LINKS.giftCards} target="_blank" rel="noopener" data-cta="gift-buy-head"><Icon name="gift" />Buy a gift card</a>
       <a class="btn ghost" href={BRAND.phoneHref} data-loc="gift-head"><Icon name="phone" />Call {BRAND.phone}</a>
     </div>
+    {
+      promo && (
+        <p class="bytext small" data-holiday>
+          Prefer to order by text?{' '}
+          <a class="link" href={textHref} data-loc="gift-text-head" data-calltrk-noswap>
+            Text {HOLIDAY.textKeyword} to {BRAND.phone}
+          </a>
+        </p>
+      )
+    }
   </PageHead>
 
   <section class="band" aria-labelledby="amt-h">
@@ -76,6 +123,12 @@ const head = await heroImage('corvette-purple-shop', { sizes: '(min-width: 60rem
               <a class:list={['card', 'amt', a.tag && 'amt--on']} href={LINKS.giftCards} target="_blank" rel="noopener" data-cta={`gift-${a.amount}`}>
                 {a.tag && <span class="amt__flag fine">{a.tag}</span>}
                 <span class="amt__v">{a.amount}</span>
+                {promo && (
+                  <span class="amt__bonus" data-holiday>
+                    <span class="sr">Holiday deal: this card is loaded with a </span>
+                    {HOLIDAY.values[a.amount]} value
+                  </span>
+                )}
                 <span class="amt__n">{a.name}</span>
                 <span class="small muted">{a.body}</span>
                 <span class="arrow small">Buy this card</span>
@@ -84,11 +137,73 @@ const head = await heroImage('corvette-purple-shop', { sizes: '(min-width: 60rem
           ))
         }
       </ul>
+      {
+        promo && (
+          <div class="deal" data-holiday>
+            <p class="deal__never">{HOLIDAY.never}</p>
+            <p class="small">
+              Prefer to order by text?{' '}
+              <a class="link" href={textHref} data-loc="gift-text-amounts" data-calltrk-noswap>
+                Text {HOLIDAY.textKeyword} to {BRAND.phone}
+              </a>
+            </p>
+          </div>
+        )
+      }
       <p class="fine muted note">Prices referenced are starting points for a coupe or sedan in average condition. SUVs and trucks are quoted for their size. A gift card applies either way.</p>
     </div>
   </section>
 
-  <section class="band white" aria-labelledby="idea-h">
+  {
+    promo && (
+      <section class="band white" aria-labelledby="pkg-h" data-holiday>
+        <div class="wrap">
+          <Head id="pkg-h" eyebrow="Holiday gift packages" title="Give the whole detail. Two packages, 15% off." intro="A gift package is one complete service, paid for and ready to book. Both are 15% off through December 31." />
+          <ul class="grid c2">
+            {HOLIDAY.packages.map((p) => (
+              <li class="card pkg">
+                <Photo id={p.photo} ratio={16 / 9} widths={[400, 640, 960]} sizes="(min-width: 40rem) 50vw, 100vw" class="pkg__photo" />
+                <div class="pad pkg__body">
+                  <p class="idea__tag fine">{p.tag}</p>
+                  <h3 class="h3">{p.title}</h3>
+                  <p class="pkg__price">
+                    <span class="pkg__for small muted">Coupe/sedan</span>
+                    <span class="sr">, was </span>
+                    <s>{p.was}</s>
+                    <span class="sr">, now </span>
+                    <strong>{p.now}</strong>
+                  </p>
+                  <p class="small muted">{p.body}</p>
+                  <p class="fine pkg__sizes">{HOLIDAY.sizes}</p>
+                  <a class="btn primary" href={LINKS.giftCards} target="_blank" rel="noopener" data-cta={`gift-pkg-${p.id}`}>
+                    <Icon name="gift" />
+                    Buy this package
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <h3 class="h3 more">More they can spend a card on.</h3>
+          <ul class="grid c4">
+            {MORE.map((i) => (
+              <li class="card pad idea">
+                <p class="idea__tag fine">{i.tag}</p>
+                <h4 class="idea__t">{i.title}</h4>
+                <p class="idea__price">{i.price}</p>
+                <p class="small muted">{i.body}</p>
+                <p class="fine idea__pair">{i.pair}</p>
+              </li>
+            ))}
+          </ul>
+
+          <p class="fine muted note">{HOLIDAY.fine}</p>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="band white" aria-labelledby="idea-h" hidden={promo} data-regular={promo ? '' : undefined}>
     <div class="wrap">
       <Head id="idea-h" eyebrow="What they can spend it on" title="Popular gift ideas, and what they run." />
       <ul class="grid c3">
@@ -126,10 +241,220 @@ const head = await heroImage('corvette-purple-shop', { sizes: '(min-width: 60rem
       <a class="btn primary" href={LINKS.giftCards} target="_blank" rel="noopener" data-cta="gift-buy-end"><Icon name="gift" />Buy a gift card</a>
       <a class="btn ghost" href={href('/get-a-quote/')}>Get a quote instead</a>
     </div>
+    {
+      promo && (
+        <p class="wrap bytext bytext--end small" data-holiday>
+          Prefer to order by text?{' '}
+          <a class="link" href={textHref} data-loc="gift-text-end" data-calltrk-noswap>
+            Text {HOLIDAY.textKeyword} to {BRAND.phone}
+          </a>
+        </p>
+      )
+    }
   </section>
+
+  {
+    promo && (
+      <script is:inline define:vars={{ endsAt }}>
+        (function () {
+          if (Date.now() < endsAt) return;
+          document.querySelectorAll('[data-holiday]').forEach(function (el) {
+            el.remove();
+          });
+          document.querySelectorAll('[data-regular]').forEach(function (el) {
+            el.hidden = false;
+          });
+        })();
+      </script>
+    )
+  }
 </Base>
 
 <style>
+  /* ----- the holiday deal (gone after HOLIDAY.ends) ----- */
+
+  .hol {
+    background: var(--violet-btn);
+    color: #fff;
+  }
+
+  .hol__in {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    padding-block: 0.95rem;
+  }
+
+  .hol__h {
+    font-family: var(--font-display);
+    font-size: clamp(1.0625rem, 0.6vw + 0.95rem, 1.3125rem);
+    font-weight: 720;
+    font-stretch: 108%;
+    line-height: 1.25;
+    letter-spacing: -0.005em;
+    text-wrap: balance;
+  }
+
+  .hol__tag {
+    font-weight: 780;
+  }
+
+  .hol__s {
+    margin-top: 0.2rem;
+    font-size: 0.9375rem;
+    font-weight: 520;
+    line-height: 1.4;
+  }
+
+  .hol__go {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.1rem;
+    border-radius: var(--r-sm);
+    background: #fff;
+    color: var(--violet-ink);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-stretch: 106%;
+    text-decoration: none;
+    transition: background-color 0.16s var(--ease);
+  }
+
+  .hol__go:hover {
+    background: #f1e7ff;
+  }
+
+  .hol__go:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+
+  .hol__go :global(svg) {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  .bytext {
+    color: var(--on-ink-muted);
+  }
+
+  /* the phone number never breaks across two lines */
+  .bytext a,
+  .deal a {
+    white-space: nowrap;
+  }
+
+  .bytext--end {
+    margin-top: 1.25rem;
+    color: var(--muted);
+  }
+
+  .amt__bonus {
+    align-self: flex-start;
+    padding: 0.25rem 0.6rem;
+    border-radius: var(--r-sm);
+    background: #f1e7ff;
+    color: var(--violet-ink);
+    font-family: var(--font-display);
+    font-weight: 720;
+    font-stretch: 106%;
+    line-height: 1.3;
+  }
+
+  .deal {
+    display: grid;
+    gap: 0.35rem;
+    margin-top: 1.75rem;
+  }
+
+  .deal__never {
+    font-family: var(--font-display);
+    font-size: 1.0625rem;
+    font-weight: 680;
+    font-stretch: 106%;
+  }
+
+  .pkg {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .pkg :global(.pkg__photo),
+  .pkg :global(.pkg__photo img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .pkg__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .pkg__price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 0.6rem;
+    font-family: var(--font-display);
+    font-stretch: 108%;
+  }
+
+  .pkg__for {
+    font-family: var(--font);
+    font-stretch: 100%;
+  }
+
+  .pkg__price s {
+    color: var(--muted);
+    font-size: 1.125rem;
+    font-weight: 560;
+  }
+
+  .pkg__price strong {
+    color: var(--violet-ink);
+    font-size: clamp(1.75rem, 1.2vw + 1.4rem, 2.25rem);
+    font-weight: 780;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .pkg__sizes {
+    font-weight: 620;
+    color: var(--muted);
+  }
+
+  .pkg .btn {
+    margin-top: auto;
+  }
+
+  .pkg__sizes + .btn {
+    margin-top: 0.75rem;
+  }
+
+  .more {
+    margin: clamp(2.5rem, 5vw, 3.5rem) 0 1.25rem;
+  }
+
+  .idea__t {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 700;
+    font-stretch: 108%;
+    line-height: 1.25;
+  }
+
+  /* ----- the regular page ----- */
+
   .amts {
     display: grid;
     gap: 1rem;

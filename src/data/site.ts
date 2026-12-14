@@ -71,6 +71,51 @@ export const LINKS = {
   apex: 'https://modernapexstrategies.com',
 } as const;
 
+/* The holiday gift deal, from Josh's text of 2026-12-10: 15% extra on every
+   gift card and 15% off two gift packages, through December 31. The wording is
+   his. Every figure was checked against his Urable shop (category "Holiday Gift
+   Cards/Certificates") on 2026-12-14.
+
+   The gift card page shows the deal until the end of `ends`, Eastern time, and
+   then goes back to the regular page on its own: a build after that date leaves
+   it out, the deploy workflow builds on January 1, and a short script on the
+   page retires it in the browser if a build is ever late.
+
+   The two photos are from the library already on the site. Josh said he would
+   send the two he wants (an Executive interior and a Hummer EV wash) from his
+   GoHighLevel media; swap `photo` when they arrive. */
+export const HOLIDAY = {
+  ends: '2026-12-31',
+  headline: '15% extra on every gift card + 15% off gift packages',
+  subline: 'Through December 31. Order by Dec 23 to have it in time for Christmas.',
+  // What each amount is worth during the deal.
+  values: { $50: '$57.50', $100: '$115', $200: '$230', $350: '$402.50', $500: '$575' } as Record<string, string>,
+  never: 'Gift cards never expire. Good toward any service.',
+  packages: [
+    {
+      id: 'executive',
+      tag: 'Interior',
+      title: 'Executive Interior Detail',
+      was: '$265',
+      now: '$225.25',
+      photo: 'interior-bentley-red',
+      body: 'Our deepest interior clean: intensive steam, seat and carpet extraction, vents, cracks and pedals detailed, then UV protectant, conditioning and fabric guard.',
+    },
+    {
+      id: 'signature',
+      tag: 'Most popular',
+      title: 'Signature Refresh',
+      was: '$350',
+      now: '$297.50',
+      photo: 'mustang-foam-wash',
+      body: 'Inside and out. Interior deep clean with steam and conditioning, exterior decontamination wash, wheels and tires, and sealant on the paint.',
+    },
+  ],
+  sizes: 'SUVs & trucks priced by size, also 15% off',
+  textKeyword: 'GIFT',
+  fine: 'Gift card and gift package offer valid on purchases through December 31, 2026. Gift cards never expire. Bonus value has no cash value and can’t be used to buy other gift cards.',
+} as const;
+
 /* Their lead form is a GoHighLevel form on their own subdomain. It feeds the CRM
    they already work from, so the new site keeps it rather than replacing it. */
 export const FORM = {

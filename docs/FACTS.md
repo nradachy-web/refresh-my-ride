@@ -20,6 +20,7 @@ file or those pages, it is not a fact: leave it out.
 - "1,000+ vehicles serviced since 2023." "Licensed and insured."
 - Financing: Affirm and Klarna, 3 to 24 months, as low as 0% interest.
 - Gift cards: $50, $100, $200, $350, $500, good toward any service.
+- Holiday gift deal (Josh, text of 2026-12-10, through 2026-12-31): 15% extra value on every gift card ($57.50, $115, $230, $402.50, $575) and 15% off two gift packages, coupe/sedan: Executive Interior Detail $265 to $225.25, Signature Refresh $350 to $297.50. Checked against his Urable shop 2026-12-14. It lives in `HOLIDAY` in `src/data/site.ts` and shows only on /gift-cards/ until the end date.
 - Maintenance plans exist ("ask us about our maintenance plans, which lock in a
   lower per-visit price for regular service"). No prices published.
 
