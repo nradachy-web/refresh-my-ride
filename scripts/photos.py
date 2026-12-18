@@ -69,6 +69,9 @@ PHOTOS = {
     # Josh's Dec 14 holiday package photos. Keep the wash spray in the wide card.
     "executive-red-interior": ("2026_12_josh_interior.jpeg", (0, 0.22, 1, 0.67)),
     "hummer-ev-wash": ("2026_12_josh_hummer_wash.jpg", (0, 0.34, 1, 0.74)),
+    # The same photo cut tall (4:5) for the home page. Josh, 2026-12-18: "Can you
+    # use this for the front page big photo?"
+    "tech-rinsing-hummer-ev": ("2026_12_josh_hummer_wash.jpg", (0, 0.24, 1, 0.943)),
     # Technicians at work, texted by Josh on 2026-12-14 for use across the site
     # (his own file names are in _source/media/2026_12_josh_tech_ORIGINAL_NAMES.txt).
     # Each is cut to 4:5 around the person and the vehicle, so the tall frames on
