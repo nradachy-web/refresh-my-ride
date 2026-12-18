@@ -60,7 +60,6 @@ export const PHOTOS = {
   'interior-bentley-red': { alt: 'Detailed Bentley interior with a suede steering wheel, red leather trim and a quilted floor mat, seen through the open door in the shop', caption: 'Bentley interior' },
   'tech-polishing-white-car': { alt: 'A Refresh My Ride technician in a branded shirt machine polishing a white car', caption: 'On the job' },
   // technicians at work, texted by Josh on 2026-12-14 to use across the site
-  'tech-rinsing-civic': { alt: 'A Refresh My Ride technician in a branded polo rinsing a white Honda Civic in the wash bay', caption: 'Rinsing a Civic in the wash bay' },
   'corvette-foam-bay': { alt: 'A Corvette covered in foam in the shop bay with the door open behind it', caption: 'Foam bath on a Corvette' },
   'tech-washing-mustang': { alt: 'A Refresh My Ride technician hand washing the windshield of a foam covered Ford Mustang inside the shop', caption: 'Hand wash on a Mustang' },
   'tech-foaming-toyota': { alt: 'A Refresh My Ride technician in a branded shirt covering a Toyota sedan in foam outside the shop', caption: 'Foam cannon on a Toyota' },

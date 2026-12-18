@@ -74,7 +74,9 @@ PHOTOS = {
     # Each is cut to 4:5 around the person and the vehicle, so the tall frames on
     # the service, town and About pages show the whole crop and a square trims a
     # little off the top and bottom.
-    "tech-rinsing-civic": ("2026_12_josh_tech_civic_rinse.jpeg", (0, 0, 0.9, 1)),
+    # Not used: 2026_12_josh_tech_civic_rinse.jpeg (a technician rinsing a Civic).
+    # Josh, 2026-12-18: sent by mistake. It is an AI upscale that changed his face
+    # and garbled the shirt logo. Do not put it back.
     "corvette-foam-bay": ("2026_12_josh_tech_corvette_foam.jpeg", (0, 0.115, 1, 0.861)),
     "tech-washing-mustang": ("2026_12_josh_tech_mustang_hand_wash.jpeg", (0, 0.14, 1, 0.843)),
     "tech-foaming-toyota": ("2026_12_josh_tech_toyota_foam.jpeg", (0, 0.13, 1, 0.833)),
