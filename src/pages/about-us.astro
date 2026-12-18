@@ -81,8 +81,13 @@ const STORY: { when: string; tag: string; title: string; body: string; video?: b
   },
 ];
 
-// The crew at work, above the team cards.
-const CREW: PhotoId[] = ['tech-polishing-white-car', 'mustang-foam-wash', 'team-polishing-mercury', 'tech-polishing-mustang'];
+// The crew at work, above the team cards. Two rows of four on a desktop, four
+// rows of two on a phone. Six of the eight are from the photos Josh texted on
+// 2026-12-14 ("real people (our techs) working on cars").
+const CREW: PhotoId[] = [
+  'tech-rinsing-civic', 'team-polishing-mercury', 'team-washing-mazda', 'tech-polishing-ferrari',
+  'tech-polishing-tesla', 'team-washing-sprinter', 'tech-wiping-buick', 'tech-foaming-shuttle-bus',
+];
 
 const TEAM = [
   {

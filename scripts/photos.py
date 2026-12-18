@@ -1,10 +1,13 @@
 """Build the site's photo sources from the originals in _source/media.
 
 Every photo is Refresh My Ride's own: their media library, pulled 2026-10-13,
-and the photos Josh sent in a Drive folder on 2026-10-14 (files 2026_10_josh_*).
+the photos Josh sent in a Drive folder on 2026-10-14 (files 2026_10_josh_*) and
+the photos he texted in December 2026 (files 2026_12_josh_*).
 Output: src/assets/photos/<id>.jpg, EXIF-rotated, cropped where noted, long side
 capped. Astro then makes the AVIF/WebP sizes at build time. Originals are not
 committed (see .gitignore); rerun this script after adding one to _source/media.
+`python3 scripts/photos.py <id> <id>` rebuilds only those photos and leaves the
+before/after pairs, logos and icons alone.
 
 Crops are fractions (left, top, right, bottom) of the rotated original.
 """
@@ -66,6 +69,24 @@ PHOTOS = {
     # Josh's Dec 14 holiday package photos. Keep the wash spray in the wide card.
     "executive-red-interior": ("2026_12_josh_interior.jpeg", (0, 0.22, 1, 0.67)),
     "hummer-ev-wash": ("2026_12_josh_hummer_wash.jpg", (0, 0.34, 1, 0.74)),
+    # Technicians at work, texted by Josh on 2026-12-14 for use across the site
+    # (his own file names are in _source/media/2026_12_josh_tech_ORIGINAL_NAMES.txt).
+    # Each is cut to 4:5 around the person and the vehicle, so the tall frames on
+    # the service, town and About pages show the whole crop and a square trims a
+    # little off the top and bottom.
+    "tech-rinsing-civic": ("2026_12_josh_tech_civic_rinse.jpeg", (0, 0, 0.9, 1)),
+    "corvette-foam-bay": ("2026_12_josh_tech_corvette_foam.jpeg", (0, 0.115, 1, 0.861)),
+    "tech-washing-mustang": ("2026_12_josh_tech_mustang_hand_wash.jpeg", (0, 0.14, 1, 0.843)),
+    "tech-foaming-toyota": ("2026_12_josh_tech_toyota_foam.jpeg", (0, 0.13, 1, 0.833)),
+    "team-washing-mazda": ("2026_12_josh_tech_mazda_team.jpeg", (0, 0, 1, 0.83)),
+    "tech-washing-motorcycle": ("2026_12_josh_tech_bmw_motorcycle.jpeg", (0, 0.115, 1, 0.818)),
+    "team-washing-sprinter": ("2026_12_josh_tech_sprinter_van.jpeg", (0, 0.13, 1, 0.833)),
+    "tech-foaming-shuttle-bus": ("2026_12_josh_tech_shuttle_bus.jpeg", (0, 0.255, 0.76, 0.789)),
+    "tech-wiping-buick": ("2026_12_josh_tech_buick_wipe_down.jpeg", (0, 0.17, 1, 0.873)),
+    "tech-polishing-ferrari": ("2026_12_josh_tech_ferrari_polish.jpeg", (0, 0, 1, 0.835)),
+    "tech-polishing-tesla": ("2026_12_josh_tech_tesla_polish.jpeg", (0, 0.19, 1, 0.893)),
+    "tech-polishing-mercury-hood": ("2026_12_josh_tech_mercury_hood_polish.jpeg", (0, 0.2, 1, 0.903)),
+    "tech-polishing-fender": ("2026_12_josh_tech_sports_car_polish.jpeg", (0, 0.14, 1, 0.843)),
     # mobile and valet. The yard sign carries an old phone number: the van crop keeps
     # only the sign's heading ("Auto detailing in progress"), the BMW crop loses the sign.
     "mobile-van": ("2026_09_IMG_1045-scaled.jpg", (0.02, 0.22, 0.98, 0.562)),
@@ -79,14 +100,27 @@ PHOTOS = {
     "interior-ford": ("2026_08_IMG_4032-scaled-e1787845836726.jpeg", None),
 }
 
-# Regions darkened after cropping, as fractions of the cropped photo. None in use.
+# Regions darkened after cropping, as fractions of the cropped photo. Used where a
+# crop cannot lose another business's sign without cutting into a technician.
 # Several crops above exist to keep things out of frame: the BMW interior is cut
 # to the wheel and seat because its navigation screen shows a street name and
 # coordinates that may be a customer's; escalade-black, chevy-suv-black,
 # ford-super-duty-white, shop-front and interior-convertible lose other
 # businesses' signs and a bystander's licence plate. shop-front also loses the
 # grand opening banner over the bay door (Josh, 2026-10-29: the event is over).
-BLUR = {}
+BLUR = {
+    # the neighbouring unit's window sign (a business name and phone number)
+    "team-washing-mazda": [(0.626, 0.27, 0.711, 0.382)],
+    # a sign on the building behind the van
+    "team-washing-sprinter": [(0, 0.366, 0.133, 0.399)],
+}
+
+# Regions softened in place (blurred, not darkened, feathered at the edges), for
+# a mark that sits on the vehicle itself. The bus is a customer's: the crop loses
+# the name along its side and this takes the team name off the cab door.
+SOFTEN = {
+    "tech-foaming-shuttle-bus": [(0.655, 0.47, 0.845, 0.65)],
+}
 
 # before/after pairs, both cropped to the same 4:5 frame so the slider lines up
 PAIRS = {
@@ -145,10 +179,15 @@ def key_black(im):
     return out.crop(out.getbbox())
 
 
-def main():
+def main(only=()):
     OUT.mkdir(parents=True, exist_ok=True)
     BRAND.mkdir(parents=True, exist_ok=True)
+    unknown = [pid for pid in only if pid not in PHOTOS]
+    if unknown:
+        raise SystemExit(f"Not in PHOTOS: {', '.join(unknown)}")
     for pid, (name, box) in PHOTOS.items():
+        if only and pid not in only:
+            continue
         im = load(name)
         if box:
             im = crop_frac(im, box)
@@ -158,8 +197,19 @@ def main():
             patch = im.crop(region).filter(ImageFilter.GaussianBlur(radius=max(w, h) / 40))
             patch = Image.blend(patch, Image.new("RGB", patch.size, (10, 10, 12)), 0.86)
             im.paste(patch, region)
+        for l, t, r, b in SOFTEN.get(pid, []):
+            w, h = im.size
+            region = (round(l * w), round(t * h), round(r * w), round(b * h))
+            pw, ph = region[2] - region[0], region[3] - region[1]
+            edge = round(min(pw, ph) * 0.18)
+            soft = im.filter(ImageFilter.GaussianBlur(radius=max(w, h) / 60)).crop(region)
+            mask = Image.new("L", (pw, ph), 0)
+            mask.paste(255, (edge, edge, pw - edge, ph - edge))
+            im.paste(soft, region, mask.filter(ImageFilter.GaussianBlur(radius=edge / 2)))
         cap(im).save(OUT / f"{pid}.jpg", quality=90, optimize=True, progressive=True)
         print(f"{pid:28s} {im.size}")
+    if only:
+        return
     for pid, (before, after) in PAIRS.items():
         for label, name in (("before", before), ("after", after)):
             im = cap(center_ratio(load(name), 4 / 5), 1600)
@@ -178,4 +228,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+
+    main(tuple(sys.argv[1:]))

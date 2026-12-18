@@ -161,6 +161,12 @@ hero photo. The second photo on a page (`photo`, or `about.photo`) must differ
 from that page's hero and can be any id that fits, including `mobile-van`,
 `mobile-bmw-driveway`, `gmc-truck-white`, `ram-truck-white`, `interior-ford`,
 `ferrari-roma`, `tech-polishing-mustang`, `shop-interior`, `josh-portrait`.
+The technicians at work that Josh sent in December 2026 are cut for this slot
+(4:5) and are not hero photos: `tech-rinsing-civic`, `corvette-foam-bay`,
+`tech-washing-mustang`, `tech-foaming-toyota`, `team-washing-mazda` for
+detailing; `tech-polishing-ferrari`, `tech-polishing-tesla`,
+`tech-polishing-mercury-hood`, `tech-polishing-fender` for paint correction;
+`tech-wiping-buick` for ceramic coating.
 Never caption or describe a photo as being from the town: none of them are
 labelled by town.
 

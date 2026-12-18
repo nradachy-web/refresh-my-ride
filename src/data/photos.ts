@@ -1,7 +1,7 @@
 /* The photo library. Every image is Refresh My Ride's own work, from their
    media library or sent by Josh. `alt` says what is in the frame; `caption` is what may be
-   printed under it. A vehicle is only named when their own site named it or the
-   badge is plain in the photo.
+   printed under it. A vehicle is only named when their own site named it, Josh
+   named it when he sent the photo, or the badge is plain in the photo.
 
    Add a photo: put the original in _source/media, add it to scripts/photos.py,
    run `npm run photos`, then describe it here. */
@@ -59,6 +59,20 @@ export const PHOTOS = {
   'interior-jeep-red': { alt: 'Clean Jeep interior with red leather seats, seen through the open driver door', caption: 'Jeep interior' },
   'interior-bentley-red': { alt: 'Detailed Bentley interior with a suede steering wheel, red leather trim and a quilted floor mat, seen through the open door in the shop', caption: 'Bentley interior' },
   'tech-polishing-white-car': { alt: 'A Refresh My Ride technician in a branded shirt machine polishing a white car', caption: 'On the job' },
+  // technicians at work, texted by Josh on 2026-12-14 to use across the site
+  'tech-rinsing-civic': { alt: 'A Refresh My Ride technician in a branded polo rinsing a white Honda Civic in the wash bay', caption: 'Rinsing a Civic in the wash bay' },
+  'corvette-foam-bay': { alt: 'A Corvette covered in foam in the shop bay with the door open behind it', caption: 'Foam bath on a Corvette' },
+  'tech-washing-mustang': { alt: 'A Refresh My Ride technician hand washing the windshield of a foam covered Ford Mustang inside the shop', caption: 'Hand wash on a Mustang' },
+  'tech-foaming-toyota': { alt: 'A Refresh My Ride technician in a branded shirt covering a Toyota sedan in foam outside the shop', caption: 'Foam cannon on a Toyota' },
+  'team-washing-mazda': { alt: 'Two Refresh My Ride technicians hand washing a foam covered Mazda sedan outside the shop bay', caption: 'Two technicians, one Mazda' },
+  'tech-washing-motorcycle': { alt: 'A technician hand washing a black BMW touring motorcycle with a wash mitt in the shop bay', caption: 'BMW motorcycle, washed by hand' },
+  'team-washing-sprinter': { alt: 'Two technicians hand washing a silver Mercedes Sprinter van on a winter day', caption: 'A Sprinter van in winter' },
+  'tech-foaming-shuttle-bus': { alt: 'A Refresh My Ride technician in a branded shirt covering a shuttle bus in foam', caption: 'Foam wash on a shuttle bus' },
+  'tech-wiping-buick': { alt: 'A Refresh My Ride technician wiping down the door of a white Buick with a microfiber towel inside the shop', caption: 'Ceramic coating wipe down on a Buick' },
+  'tech-polishing-ferrari': { alt: 'A Refresh My Ride technician in a branded polo machine polishing the front fender of a black Ferrari', caption: 'Machine polishing a Ferrari' },
+  'tech-polishing-tesla': { alt: 'A Refresh My Ride technician machine polishing the front fender of a gray Tesla Model Y inside the shop', caption: 'Paint correction on a Tesla Model Y' },
+  'tech-polishing-mercury-hood': { alt: 'A technician machine polishing the hood of a classic black Mercury', caption: 'Polishing the hood of a classic Mercury' },
+  'tech-polishing-fender': { alt: 'A technician in gloves machine polishing the dark blue paint of a sports car', caption: 'Machine polish on dark blue paint' },
   // mobile and valet
   'mobile-van': { alt: 'The white Refresh My Ride mobile detailing van at a customer’s home, beside a sign reading Auto detailing in progress', caption: 'The mobile van' },
   'mobile-bmw-driveway': { alt: 'BMW being detailed in a customer’s driveway, doors open', caption: 'A mobile detail at a customer’s home' },
